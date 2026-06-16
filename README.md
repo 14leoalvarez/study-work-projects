@@ -1,4 +1,4 @@
-# CS Coursework — Leo Alvarez
+# CS Coursework — Leonardo Alvarez
 
 Queens College (CUNY) · B.S. Computer Science · Expected December 2026
 
@@ -19,7 +19,8 @@ cpp/
 ├── 07-nested-loops/        Nested iteration, image/grid patterns, mine-field problems
 ├── 08-strings/             std::string, substrings, destructive functions, C-string homework
 ├── 09-recursion/           Stack frames, countdown, digit printing, factorial, Fibonacci, tail recursion
-└── 10-algorithms-advanced/ N-Queens, Stable Marriage, Tower of Hanoi, 8-cross puzzle (CS 211)
+├── 10-algorithms-advanced/ N-Queens, Stable Marriage, Tower of Hanoi, 8-cross puzzle (CS 211)
+└── 11-operating-systems/   CS340 OS projects — fork/wait, pipes, POSIX pthreads, mutex & condition variables
 
 database/
 ├── ProjectDDLandQueries.sql    Schema creation (DDL) and query set for database course project
@@ -28,6 +29,26 @@ database/
 final-exam/
 └── q1–q5, review               Final exam practice problems
 ```
+
+---
+
+## CS340 Operating Systems Projects
+
+### Project 1 — Parallel Sum with fork() and pthreads
+**File:** [`cpp/11-operating-systems/project1_CS340OPSYS.cpp`](cpp/11-operating-systems/project1_CS340OPSYS.cpp)
+
+Parent process accepts lower/upper bound pairs as command-line arguments and sends them to a child process via a pipe. The child creates one POSIX thread per pair, each computing a partial sum over its range. The grand total is written back to the parent through a second pipe.
+
+**Concepts:** `fork()`, `wait()`, bidirectional pipes (`pipe()`, `read()`, `write()`), `pthread_create()`, `pthread_join()`, partial sum aggregation.
+
+---
+
+### Project 2 — Multithreaded File Analysis
+**File:** [`cpp/11-operating-systems/project2_CS340OPSYS.cpp`](cpp/11-operating-systems/project2_CS340OPSYS.cpp)
+
+Parent reads a file into shared memory and forks a child. The child spawns three POSIX threads that execute in strict order enforced by a mutex and condition variables: Task 1 prints the file line by line, Task 2 reports per-line character and word counts, Task 3 outputs total file statistics. Results are passed back to the parent via pipe.
+
+**Concepts:** `fork()`, `wait()`, pipes, `pthread_create()`, `pthread_join()`, `pthread_mutex_t`, `pthread_cond_t`, condition variable signaling, shared memory via global struct.
 
 ---
 
@@ -40,6 +61,7 @@ final-exam/
 | Functions | C++ | Scope, overloading, pass-by-reference |
 | Recursion | C++ | Stack frames, base cases, tail recursion |
 | Algorithms | C++ | Backtracking, greedy, combinatorial search |
+| Operating Systems | C++ | Processes, IPC, multithreading, synchronization |
 | Databases | SQL | DDL, DML, relational schema design, queries |
 
 ---
