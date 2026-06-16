@@ -19,8 +19,11 @@ cpp/
 ├── 07-nested-loops/        Nested iteration, image/grid patterns, mine-field problems
 ├── 08-strings/             std::string, substrings, destructive functions, C-string homework
 ├── 09-recursion/           Stack frames, countdown, digit printing, factorial, Fibonacci, tail recursion
-├── 10-algorithms-advanced/ N-Queens, Stable Marriage, Tower of Hanoi, 8-cross puzzle (CS 211)
-└── 11-operating-systems/   CS340 OS projects — fork/wait, pipes, POSIX pthreads, mutex & condition variables
+└── 10-algorithms-advanced/ N-Queens, Stable Marriage, Tower of Hanoi, 8-cross puzzle (CS 211)
+
+operating-systems/
+├── project1_CS340OPSYS.cpp     fork/wait, bidirectional pipes, POSIX pthreads — parallel sum
+└── project2_CS340OPSYS.cpp     fork/wait, pipes, pthreads, mutex & condition variables — file analysis
 
 database/
 ├── ProjectDDLandQueries.sql    Schema creation (DDL) and query set for database course project
@@ -35,7 +38,7 @@ final-exam/
 ## CS340 Operating Systems Projects
 
 ### Project 1 — Parallel Sum with fork() and pthreads
-**File:** [`cpp/11-operating-systems/project1_CS340OPSYS.cpp`](cpp/11-operating-systems/project1_CS340OPSYS.cpp)
+**File:** [`operating-systems/project1_CS340OPSYS.cpp`](operating-systems/project1_CS340OPSYS.cpp)
 
 Parent process accepts lower/upper bound pairs as command-line arguments and sends them to a child process via a pipe. The child creates one POSIX thread per pair, each computing a partial sum over its range. The grand total is written back to the parent through a second pipe.
 
@@ -44,7 +47,7 @@ Parent process accepts lower/upper bound pairs as command-line arguments and sen
 ---
 
 ### Project 2 — Multithreaded File Analysis
-**File:** [`cpp/11-operating-systems/project2_CS340OPSYS.cpp`](cpp/11-operating-systems/project2_CS340OPSYS.cpp)
+**File:** [`operating-systems/project2_CS340OPSYS.cpp`](operating-systems/project2_CS340OPSYS.cpp)
 
 Parent reads a file into shared memory and forks a child. The child spawns three POSIX threads that execute in strict order enforced by a mutex and condition variables: Task 1 prints the file line by line, Task 2 reports per-line character and word counts, Task 3 outputs total file statistics. Results are passed back to the parent via pipe.
 
