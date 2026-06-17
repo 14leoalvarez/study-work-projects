@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="theme-color" content="#1A0608"/>
+  <title>Humbled Discipline</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ════ ONBOARDING ════ -->
+<div id="onboarding-overlay" class="overlay hidden">
+  <div class="modal">
+    <div class="modal-glow-1"></div>
+    <div class="modal-glow-2"></div>
+    <div class="modal-cross">✦</div>
+    <h2 class="modal-title">
+      <span class="modal-thin">HUMBLED</span>
+      <span class="modal-bold">DISCIPLINE</span>
+    </h2>
+    <p class="modal-tagline">Walk humbly. Live with purpose.</p>
+    <div class="form-group">
+      <label>Your name</label>
+      <input type="text" id="ob-name" placeholder="Enter your name…"
+        autocomplete="off" onkeydown="if(event.key==='Enter')completeOnboarding()"/>
+    </div>
+    <button class="btn-red full-btn" onclick="completeOnboarding()">Begin the Journey</button>
+  </div>
+</div>
+
+<!-- ════ APP SHELL ════ -->
+<div class="app-shell">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <span class="header-brand" id="header-brand">
+        <span class="hd-thin">HUMBLED</span><span class="hd-bold"> DISCIPLINE</span>
+      </span>
+      <span class="header-badge" id="header-badge"></span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+
+    <!-- ════ HOME ════ -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+        <div class="hero-body">
+          <p class="hero-eyebrow" id="hero-date"></p>
+          <h1 class="hero-greeting" id="hero-greeting">Good Morning</h1>
+          <p class="hero-sub" id="hero-sub">Here is your light for today</p>
+        </div>
+        <div class="hero-scallop"></div>
+      </div>
+
+      <div class="page-pad">
+        <div class="card card-red-top">
+          <span class="card-tag">📖 Scripture of the Day</span>
+          <blockquote class="scripture-q" id="scripture-text"></blockquote>
+          <cite class="scripture-ref" id="scripture-ref"></cite>
+          <button class="ghost-pill" onclick="shuffleContent()">↻ New verse</button>
+        </div>
+
+        <div class="card card-ember-top">
+          <span class="card-tag">⚡ Daily Word</span>
+          <p class="motivation-p" id="motivation-text"></p>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">💭 How are you feeling today?</span>
+          <div class="mood-grid">
+            <button class="mood-btn" onclick="selectMood(this,'blessed')"><span>😇</span>Blessed</button>
+            <button class="mood-btn" onclick="selectMood(this,'anxious')"><span>😟</span>Anxious</button>
+            <button class="mood-btn" onclick="selectMood(this,'hopeful')"><span>🌟</span>Hopeful</button>
+            <button class="mood-btn" onclick="selectMood(this,'struggling')"><span>😔</span>Struggling</button>
+            <button class="mood-btn" onclick="selectMood(this,'grateful')"><span>🙏</span>Grateful</button>
+            <button class="mood-btn" onclick="selectMood(this,'lost')"><span>🌫️</span>Lost</button>
+          </div>
+          <div id="mood-response" class="mood-response hidden"></div>
+        </div>
+
+        <button class="chat-cta-card" onclick="showSection('chat',document.querySelector('[data-tab=chat]'))">
+          <div class="cta-left">
+            <span class="cta-icon">💬</span>
+            <div class="cta-text">
+              <strong>Need someone to talk to?</strong>
+              <span>Open Guided Chat</span>
+            </div>
+          </div>
+          <span class="cta-arr">›</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ════ CHAT ════ -->
+    <section id="chat" class="section">
+      <div id="api-banner" class="api-banner hidden">
+        <span>💡 Add your Claude API key in <strong>Profile</strong> for real AI.</span>
+        <button onclick="showSection('profile',document.querySelector('[data-tab=profile]'))">Set up →</button>
+      </div>
+      <div class="chat-msgs" id="chat-msgs">
+        <div class="msg bot">
+          <div class="msg-av">✦</div>
+          <div class="msg-bub">
+            Peace be with you. I'm here to walk alongside you today — with grace and honesty both.
+            What's on your heart right now?
+          </div>
+        </div>
+      </div>
+      <div class="chat-bar">
+        <input type="text" id="chat-inp" class="chat-inp"
+          placeholder="Share what's on your heart…"
+          onkeydown="if(event.key==='Enter')sendMessage()"
+          autocomplete="off"/>
+        <button class="send-btn" onclick="sendMessage()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ════ BIBLE ════ -->
+    <section id="bible" class="section">
+
+      <!-- Top controls -->
+      <div class="bible-topbar">
+        <div class="trans-group" id="trans-group">
+          <button class="trans-btn active" data-trans="kjv" onclick="setTranslation('kjv',this)">KJV</button>
+          <button class="trans-btn" data-trans="web" onclick="setTranslation('web',this)">WEB</button>
+          <button class="trans-btn" data-trans="bbe" onclick="setTranslation('bbe',this)">BBE</button>
+        </div>
+        <select class="book-sel" id="book-sel" onchange="selectBook(this.value)">
+          <option value="">— Select a Book —</option>
+        </select>
+      </div>
+
+      <!-- Chapter strip -->
+      <div class="chap-strip-wrap hidden" id="chap-strip-wrap">
+        <div class="chap-strip" id="chap-strip"></div>
+      </div>
+
+      <!-- Content area -->
+      <div class="bible-body" id="bible-body">
+        <!-- Placeholder -->
+        <div class="bible-ph" id="bible-ph">
+          <div class="bible-ph-cross">✦</div>
+          <p class="bible-ph-title">The Living Word</p>
+          <p class="bible-ph-sub">Select a book and chapter above to begin reading</p>
+        </div>
+        <!-- Loading -->
+        <div class="bible-load hidden" id="bible-load">
+          <div class="loader"></div>
+          <p>Loading scripture…</p>
+        </div>
+        <!-- Error -->
+        <div class="bible-err hidden" id="bible-err">
+          <p>⚠️ Could not load this passage. Check your connection and try again.</p>
+          <button class="ghost-pill" onclick="retryBibleLoad()">Retry</button>
+        </div>
+        <!-- Passage -->
+        <div class="bible-passage hidden" id="bible-passage">
+          <div class="passage-header">
+            <h2 class="passage-title" id="passage-title"></h2>
+            <span class="passage-trans-badge" id="passage-trans-badge"></span>
+          </div>
+          <div class="passage-verses" id="passage-verses"></div>
+          <div class="passage-nav" id="passage-nav">
+            <button class="pnav-btn" id="prev-btn" onclick="navigateChapter(-1)">‹ Previous</button>
+            <span class="pnav-label" id="pnav-label"></span>
+            <button class="pnav-btn" id="next-btn" onclick="navigateChapter(1)">Next ›</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audio bar (shown when passage loaded) -->
+      <div class="audio-bar hidden" id="audio-bar">
+        <button class="audio-play-btn" id="audio-play-btn" onclick="toggleBibleAudio()">
+          <span id="audio-icon">▶</span>
+          <span id="audio-label">Listen</span>
+        </button>
+        <button class="audio-stop-btn" onclick="stopBibleAudio()" title="Stop">■</button>
+        <div class="audio-speed-wrap">
+          <span class="audio-speed-lbl">Speed</span>
+          <select id="audio-speed" onchange="updateAudioRate()">
+            <option value="0.75">0.75×</option>
+            <option value="0.85" selected>0.85×</option>
+            <option value="1.0">1×</option>
+            <option value="1.2">1.2×</option>
+          </select>
+        </div>
+        <span class="audio-status" id="audio-status">Ready</span>
+      </div>
+    </section>
+
+    <!-- ════ JOURNAL ════ -->
+    <section id="journal" class="section">
+      <div class="page-pad">
+        <div class="card card-red-top">
+          <span class="card-tag">💡 Today's Reflection Prompt</span>
+          <p class="prompt-text" id="prompt-text"></p>
+          <p class="prompt-ref" id="prompt-ref"></p>
+        </div>
+
+        <div class="card">
+          <div class="write-header">
+            <span class="card-tag" style="margin:0">✍️ Your Reflection</span>
+            <span class="date-chip" id="journal-date-chip"></span>
+          </div>
+          <textarea id="journal-ta" class="journal-ta"
+            placeholder="Begin writing your thoughts here…"
+            oninput="autoSaveJournal();autoResize(this)"></textarea>
+          <div class="journal-foot">
+            <span class="save-status" id="journal-save-status"></span>
+            <button class="ghost-btn" onclick="clearJournal()">Clear today</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-tag">📚 Past Entries</span>
+          <div id="past-entries" class="past-entries">
+            <p class="empty-state">Your past reflections will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ PROFILE ════ -->
+    <section id="profile" class="section">
+      <div class="profile-hero">
+        <div class="profile-hero-glow"></div>
+        <div class="profile-av">✦</div>
+        <p class="profile-name-lbl" id="profile-name-lbl">Your Profile</p>
+        <p class="profile-sub">Humbled Discipline</p>
+      </div>
+      <div class="page-pad">
+
+        <div class="settings-grp">
+          <p class="settings-lbl">Personal</p>
+          <div class="settings-card">
+            <div class="s-row">
+              <label>Your Name</label>
+              <input type="text" id="pf-name" class="s-inp" placeholder="Your name…"/>
+            </div>
+            <div class="s-div"></div>
+            <div class="s-row">
+              <label>Prayer Focus <span class="opt-tag">optional</span></label>
+              <input type="text" id="pf-focus" class="s-inp" placeholder="e.g. Healing, Strength…"/>
+            </div>
+          </div>
+          <button class="btn-red sm mt" onclick="saveProfile()">Save Profile</button>
+          <p id="pf-saved" class="saved-ok hidden">Saved ✓</p>
+        </div>
+
+        <div class="settings-grp">
+          <p class="settings-lbl">AI Chat</p>
+          <div class="settings-card">
+            <div class="api-block">
+              <div class="api-top-row">
+                <span class="api-key-lbl">Claude API Key</span>
+                <span id="api-ind" class="api-ind off">Not set</span>
+              </div>
+              <div class="api-inp-row">
+                <input type="password" id="api-key-inp" class="s-inp mono" placeholder="sk-ant-api03-…" autocomplete="off"/>
+                <button class="icon-btn" onclick="toggleKeyVis()">👁</button>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row mt">
+            <button class="btn-red sm" onclick="saveApiKey()">Save Key</button>
+            <button class="btn-outline sm" onclick="clearApiKey()">Remove</button>
+          </div>
+          <p class="hint-text mt">
+            <a href="https://console.anthropic.com/" target="_blank" rel="noopener">Get a key at console.anthropic.com →</a>
+          </p>
+        </div>
+
+        <div class="settings-grp">
+          <p class="settings-lbl">Daily Reminder</p>
+          <div class="settings-card">
+            <div class="s-row">
+              <label>Reminder Time</label>
+              <input type="time" id="notif-time" class="s-inp" value="08:00"/>
+            </div>
+          </div>
+          <button class="btn-red sm mt" onclick="enableNotifs()">Enable Reminder</button>
+          <p id="notif-status" class="hint-text mt"></p>
+        </div>
+
+        <div class="settings-grp">
+          <p class="settings-lbl">Mood History · Last 14 Days</p>
+          <div id="mood-hist" class="settings-card mood-hist-inner">
+            <p class="empty-state">Check in daily to see your history.</p>
+          </div>
+        </div>
+
+        <div class="settings-grp">
+          <p class="settings-lbl danger-lbl">Danger Zone</p>
+          <button class="danger-btn" onclick="confirmClear()">Clear All App Data</button>
+        </div>
+
+        <div style="height:2rem"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Nav - 5 tabs -->
+  <nav class="bottom-nav">
+    <button class="tab active" data-tab="home"    onclick="showSection('home',this)">
+      <span class="tab-ic">🏠</span><span class="tab-lbl">Home</span>
+    </button>
+    <button class="tab" data-tab="chat"    onclick="showSection('chat',this)">
+      <span class="tab-ic">💬</span><span class="tab-lbl">Chat</span>
+    </button>
+    <button class="tab" data-tab="bible"   onclick="showSection('bible',this)">
+      <span class="tab-ic">📖</span><span class="tab-lbl">Bible</span>
+    </button>
+    <button class="tab" data-tab="journal" onclick="showSection('journal',this)">
+      <span class="tab-ic">✍️</span><span class="tab-lbl">Journal</span>
+    </button>
+    <button class="tab" data-tab="profile" onclick="showSection('profile',this)">
+      <span class="tab-ic">👤</span><span class="tab-lbl">Profile</span>
+    </button>
+  </nav>
+
+</div><!-- end app-shell -->
+
+<script src="script.js"></script>
+</body>
+</html>
