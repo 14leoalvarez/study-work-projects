@@ -1,8 +1,8 @@
-# CS Coursework — Leonardo Alvarez
+# Study / Work / Projects — Leonardo Alvarez
 
 Queens College (CUNY) · B.S. Computer Science · Expected December 2026
 
-This repository contains coursework, exercises, and projects completed as part of my Computer Science degree. Code is organized by topic.
+This repository contains coursework, personal projects, and work built with AI-assisted development tools. Code is organized by topic and project.
 
 ---
 
@@ -29,8 +29,10 @@ database/
 ├── ProjectDDLandQueries.sql    Schema creation (DDL) and query set for database course project
 └── ProjectDML_Data.sql         Data population (DML) for database course project
 
-final-exam/
-└── q1–q5, review               Final exam practice problems
+humbleddiscipline/
+├── index.html              Single-page habit and discipline tracker web app
+├── style.css               Full custom CSS — dark theme, modals, animated UI
+└── script.js               Vanilla JS — habit logic, localStorage persistence, onboarding flow
 ```
 
 ---
@@ -52,6 +54,17 @@ Parent process accepts lower/upper bound pairs as command-line arguments and sen
 Parent reads a file into shared memory and forks a child. The child spawns three POSIX threads that execute in strict order enforced by a mutex and condition variables: Task 1 prints the file line by line, Task 2 reports per-line character and word counts, Task 3 outputs total file statistics. Results are passed back to the parent via pipe.
 
 **Concepts:** `fork()`, `wait()`, pipes, `pthread_create()`, `pthread_join()`, `pthread_mutex_t`, `pthread_cond_t`, condition variable signaling, shared memory via global struct.
+
+---
+
+## Humbled Discipline — Personal Project
+
+**Folder:** [`humbleddiscipline/`](humbleddiscipline/)
+
+A personal habit and discipline tracker built as a mobile-first web app. Features a dark, minimal UI with onboarding, daily habit check-ins, a streak system, and full localStorage persistence — no backend required.
+
+**Stack:** Vanilla HTML · CSS (custom dark theme, animations) · JavaScript (no frameworks)
+**Built with:** Claude Code (AI-assisted development)
 
 ---
 
